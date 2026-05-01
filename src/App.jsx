@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import "./App.css";
+import HeroLogo from "./HeroLogo";
 
 const DEFAULT_MIDI_MAP = {
   lossSmall: null,
@@ -304,8 +305,11 @@ function App() {
     ["bonus", "Pad 8 = Bonus Hit"],
   ];
 
-  return (
+return (
     <div className="page">
+      {/* HERO SECTION - Cinematic animated logo */}
+      <HeroLogo />
+      
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="panel">
         <h1>FLkey37 Grind Tracker</h1>
         <p className="sub">Manual SC / GC tracker with MIDI learn, stop logging, stat sheets, and alert tones.</p>

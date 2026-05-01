@@ -1,13 +1,43 @@
 {
-"name": "stiffs-slot-slapper",
+  "name": "stiffs-slot-slapper",
+  "productName": "Stiff's Slot Slapper",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Slot tracker application for casino sessions with MIDI integration",
+  "author": "Stiff McGriff",
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "electron:dev": "vite build && electron .",
+    "electron:build": "vite build && electron-builder --win",
+    "dist": "vite build && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.stiffmcgriff.stiffs-slot-slapper",
+    "productName": "Stiff's Slot Slapper",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ]
   },
   "dependencies": {
     "framer-motion": "^12.38.0",
@@ -19,6 +49,8 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
+    "electron": "^41.3.0",
+    "electron-builder": "^26.8.1",
     "eslint": "^10.2.1",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
